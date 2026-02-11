@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Studente & Developer</title>
+    <meta name="description" content="Portfolio Junior Web Developer - Focus su Sicurezza, Codice Nativo e Ottimizzazione AI">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        bg: '#050505',       // Nero profondo
+                        surface: '#121212',  // Grigio scuro per le card
+                        accent: '#3b82f6',   // Blue (Logica/Code)
+                        sec: '#10b981'       // Verde Smeraldo (Cybersecurity)
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Reset & Cursor */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            cursor: none; /* Nascondiamo il cursore di default */
+        }
+
+        /* Custom Cursor Elements */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: white; }
+        .cursor-outline { 
+            width: 40px; height: 40px; 
+            border: 1px solid rgba(16, 185, 129, 0.4); 
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Utilities */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-outline { display: none; }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-sec/30 selection:text-white">
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300 py-6" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tighter text-white flex items-center gap-2">
+                <i class="ph ph-terminal-window text-sec"></i> DEV<span class="text-gray-500">.STUDENT</span>
+            </a>
+            <ul class="hidden md:flex space-x-8 text-gray-400 text-sm font-medium">
+                <li><a href="#filosofia" class="hover:text-white transition-colors">Filosofia</a></li>
+                <li><a href="#progetti" class="hover:text-white transition-colors">Progetti</a></li>
+                <li><a href="#skills" class="hover:text-white transition-colors">Skills</a></li>
+                <li><a href="#contatti" class="hover:text-white transition-colors">Contatti</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-[100px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sec/10 rounded-full blur-[100px]"></div>
+
+        <div class="container mx-auto px-6 text-center z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-white/10 rounded-full bg-white/5 backdrop-blur-md" data-aos="fade-down">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sec opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-sec"></span>
+                </span>
+                <span class="text-gray-300 text-xs font-semibold uppercase tracking-wider">Studente Universitario & Web Dev</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 leading-tight tracking-tight" data-aos="fade-up" data-aos-delay="100">
+                Logica Umana.<br>
+                <span class="text-gradient">Codice Sicuro.</span>
+            </h1>
+            
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                Costruisco il web partendo dalle basi native. Uso l'AI come strumento di ottimizzazione, ma la logica e la sicurezza sono al 100% farina del mio sacco.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <a href="#progetti" class="px-8 py-4 bg-white text-black rounded-full font-bold hover:scale-105 transition-transform">Vedi i Progetti</a>
+                <a href="#contatti" class="px-8 py-4 glass rounded-full hover:bg-white/10 transition-colors border border-white/10 font-medium">Contattami</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce text-gray-600">
+            <i class="ph ph-caret-down text-2xl"></i>
+        </div>
+    </section>
+
+    <section id="filosofia" class="py-24 bg-surface/30 border-y border-white/5 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Il Mio Metodo</h2>
+                <p class="text-gray-400">Trasparenza, Studio e Sicurezza.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="glass p-8 rounded-2xl border-t-4 border-accent hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up">
+                    <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mb-6 text-accent">
+                        <i class="ph ph-brain text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI come Strumento</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Uso l'Intelligenza Artificiale con onestà intellettuale. Prima <strong>comprendo la logica</strong> e strutturo l'algoritmo mentalmente, poi chiedo all'AI di aiutarmi a scrivere codice più pulito o ottimizzato. È il mio co-pilota, non il mio sostituto.
+                    </p>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border-t-4 border-sec hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-sec/20 rounded-lg flex items-center justify-center mb-6 text-sec">
+                        <i class="ph ph-shield-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Security Mindset</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Seguo corsi di <strong>Cybersecurity</strong> dalla 3ª superiore. Questo mi ha insegnato a scrivere codice "difensivo". Non mi basta che una pagina si apra; voglio che i dati degli utenti siano al sicuro da injection e vulnerabilità.
+                    </p>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border-t-4 border-purple-500 hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-6 text-purple-400">
+                        <i class="ph ph-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Basi Native</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Prima di usare framework complessi, ho scelto di padroneggiare <strong>HTML, CSS, PHP e JS nativi</strong>. Credo che per costruire grattacieli solidi (React/Next.js) servano fondamenta profonde nel linguaggio base.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="progetti" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-up">Progetti Realizzati</h2>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <div class="group relative rounded-2xl overflow-hidden glass border border-white/5 hover:border-accent/50 transition-all duration-300" data-aos="fade-up">
+                    <div class="h-64 bg-gray-800 overflow-hidden relative">
+                        <img src="https://placehold.co/800x600/1e293b/FFF?text=APM+Property+Solutions" alt="APM Property" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <a href="https://apmpropertysolutions.it" target="_blank" class="px-8 py-3 bg-white text-black rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">Visita Sito</a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">APM Property Solutions</h3>
+                            <i class="ph ph-arrow-up-right text-gray-500"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Sito corporate per gestione immobiliare. Ho curato la struttura HTML semantica e il CSS per garantire compatibilità e velocità, senza dipendere da framework pesanti.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/5 rounded text-xs text-gray-300 border border-white/5">HTML5</span>
+                            <span class="px-3 py-1 bg-white/5 rounded text-xs text-gray-300 border border-white/5">CSS Custom</span>
+                            <span class="px-3 py-1 bg-white/5 rounded text-xs text-gray-300 border border-white/5">JS Vanilla</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden glass border border-white/5 hover:border-sec/50 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 bg-gray-800 overflow-hidden relative">
+                        <img src="https://placehold.co/800x600/0f172a/FFF?text=Tortuga" alt="Tortuga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <a href="https://tortuga.altervista.org" target="_blank" class="px-8 py-3 bg-white text-black rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">Visita Sito</a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">Tortuga</h3>
+                            <i class="ph ph-arrow-up-right text-gray-500"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Portale dinamico. Qui ho applicato le mie conoscenze di sicurezza: backend in PHP nativo con gestione sicura del database e prevenzione SQL Injection.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-sec/10 rounded text-xs text-sec border border-sec/20">PHP Nativo</span>
+                            <span class="px-3 py-1 bg-white/5 rounded text-xs text-gray-300 border border-white/5">MySQL</span>
+                            <span class="px-3 py-1 bg-sec/10 rounded text-xs text-sec border border-sec/20"><i class="ph ph-shield-check"></i> Secure Code</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-surface/20">
+        <div class="container mx-auto px-6">
+            <h3 class="text-xl font-bold mb-8 text-center text-gray-300 uppercase tracking-widest">Stack Tecnologico</h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 rounded-xl bg-black/40 border border-white/5 flex flex-col items-center gap-3 hover:border-sec/50 transition-colors">
+                    <i class="ph ph-shield-warning text-4xl text-sec"></i>
+                    <span class="font-bold">Cybersecurity</span>
+                    <span class="text-xs text-gray-500">Focus Attuale</span>
+                </div>
+                <div class="p-6 rounded-xl bg-black/40 border border-white/5 flex flex-col items-center gap-3 hover:border-accent/50 transition-colors">
+                    <i class="ph ph-code text-4xl text-accent"></i>
+                    <span class="font-bold">Native Dev</span>
+                    <span class="text-xs text-gray-500">HTML / PHP / JS</span>
+                </div>
+                <div class="p-6 rounded-xl bg-black/40 border border-white/5 flex flex-col items-center gap-3 hover:border-purple-500/50 transition-colors">
+                    <i class="ph ph-student text-4xl text-purple-500"></i>
+                    <span class="font-bold">Università</span>
+                    <span class="text-xs text-gray-500">Informatica</span>
+                </div>
+                <div class="p-6 rounded-xl bg-black/40 border border-white/5 flex flex-col items-center gap-3 hover:border-yellow-500/50 transition-colors opacity-70">
+                    <i class="ph ph-atom text-4xl text-yellow-500 animate-spin-slow"></i>
+                    <span class="font-bold">React</span>
+                    <span class="text-xs text-gray-500">In Studio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatti" class="py-24 relative">
+        <div class="container mx-auto px-6 max-w-2xl text-center relative z-10">
+            <h2 class="text-4xl font-bold mb-6">Costruiamo qualcosa di sicuro.</h2>
+            <p class="text-gray-400 mb-10">
+                Se cerchi un junior developer appassionato, onesto sull'uso degli strumenti e attento alla sicurezza dei dati, scrivimi.
+            </p>
+            
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="#" class="text-3xl hover:text-white text-gray-500 transition-colors hover:scale-110 transform"><i class="ph ph-github-logo"></i></a>
+                <a href="#" class="text-3xl hover:text-white text-gray-500 transition-colors hover:scale-110 transform"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="mailto:tuo@email.com" class="text-3xl hover:text-white text-gray-500 transition-colors hover:scale-110 transform"><i class="ph ph-envelope-simple"></i></a>
+            </div>
+
+            <form class="glass p-8 rounded-2xl text-left space-y-4 border border-white/5 shadow-2xl shadow-black">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs text-gray-500 ml-1">Nome</label>
+                        <input type="text" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-sec transition-colors text-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs text-gray-500 ml-1">Email</label>
+                        <input type="email" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-sec transition-colors text-white">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs text-gray-500 ml-1">Messaggio</label>
+                    <textarea rows="4" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-sec transition-colors text-white"></textarea>
+                </div>
+                <button class="w-full py-4 bg-gradient-to-r from-sec to-emerald-700 rounded-lg font-bold hover:opacity-90 transition-opacity text-white shadow-lg shadow-sec/20 flex justify-center items-center gap-2 group">
+                    Invia Messaggio <i class="ph ph-paper-plane-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-gray-600 text-sm border-t border-white/5 bg-black">
+        <p>&copy; 2024 Portfolio. Code + Logic + Security.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Animazioni
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Navbar Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-bg/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-bg/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+            }
+        });
+
+        // Custom Cursor Logic
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows smoothly
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Interactive Elements Hover Effect
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.borderColor = '#10b981'; // Diventa verde (Security color)
+                cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
